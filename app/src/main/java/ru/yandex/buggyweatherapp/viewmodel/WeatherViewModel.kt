@@ -22,6 +22,9 @@ import ru.yandex.buggyweatherapp.utils.ImageLoader
 import java.util.Timer
 import java.util.TimerTask
 
+private const val REFRESH_DELAY = 60000L
+private const val REFRESH_PERIOD = 60000L
+
 class WeatherViewModel(
     private val weatherRepository: WeatherRepository,
     private val locationRepository: LocationRepository
@@ -133,7 +136,7 @@ class WeatherViewModel(
                     getWeatherForLocation(location)
                 }
             }
-        }, 60000, 60000)
+        }, REFRESH_DELAY, REFRESH_PERIOD)
     }
     
     

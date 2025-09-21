@@ -9,6 +9,9 @@ import kotlinx.coroutines.withContext
 import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
 
+private const val CONNECT_TIMEOUT = 5000
+private const val READ_TIMEOUT = 5000
+
 object ImageLoader {
     
     private lateinit var appContext: Context
@@ -32,8 +35,8 @@ object ImageLoader {
                 
                 val bitmap = withContext(Dispatchers.IO) {
                     val connection = URL(url).openConnection()
-                    connection.connectTimeout = 5000
-                    connection.readTimeout = 5000
+                    connection.connectTimeout = CONNECT_TIMEOUT
+                    connection.readTimeout = READ_TIMEOUT
                     connection.connect()
                     
                     val inputStream = connection.getInputStream()
@@ -59,8 +62,8 @@ object ImageLoader {
         } else {
             try {
                 val connection = URL(url).openConnection()
-                connection.connectTimeout = 5000
-                connection.readTimeout = 5000
+                connection.connectTimeout = CONNECT_TIMEOUT
+                connection.readTimeout = READ_TIMEOUT
                 connection.connect()
                 
                 val inputStream = connection.getInputStream()
