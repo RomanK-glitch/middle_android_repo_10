@@ -31,11 +31,11 @@ class WeatherViewModel : ViewModel() {
     }
     
     
-    val weatherData = MutableLiveData<WeatherData>()
-    val currentLocation = MutableLiveData<Location>()
+    val weatherData = MutableLiveData<WeatherData?>()
+    val currentLocation = MutableLiveData<Location?>()
     val isLoading = MutableLiveData<Boolean>()
-    val error = MutableLiveData<String>()
-    val cityName = MutableLiveData<String>()
+    val error = MutableLiveData<String?>()
+    val cityName = MutableLiveData<String?>()
     
     
     private val coroutineScope = CoroutineScope(Dispatchers.Main + Job())
