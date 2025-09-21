@@ -34,6 +34,10 @@ import ru.yandex.buggyweatherapp.model.WeatherData
 import ru.yandex.buggyweatherapp.utils.ImageLoader
 import ru.yandex.buggyweatherapp.utils.WeatherIconMapper
 
+/**
+ * Захардкоженные строки заменены на строковые ресурсы
+ */
+
 @Composable
 fun DetailedWeatherCard(weather: WeatherData) {
     val context = LocalContext.current

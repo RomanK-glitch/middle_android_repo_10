@@ -5,6 +5,10 @@ import android.content.Context
 import ru.yandex.buggyweatherapp.utils.ImageLoader
 import ru.yandex.buggyweatherapp.utils.LocationTracker
 
+/**
+* Удалена ссылка на контекст
+* */
+
 class WeatherApplication : Application() {
     
     override fun onCreate() {

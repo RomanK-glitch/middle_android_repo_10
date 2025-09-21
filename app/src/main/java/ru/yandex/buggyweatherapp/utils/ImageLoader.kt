@@ -9,6 +9,10 @@ import kotlinx.coroutines.withContext
 import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
 
+/**
+ * Захардкоженные значения заменены на константы
+ */
+
 private const val CONNECT_TIMEOUT = 5000
 private const val READ_TIMEOUT = 5000
 

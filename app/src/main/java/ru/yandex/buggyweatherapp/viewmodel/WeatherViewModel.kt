@@ -22,6 +22,15 @@ import ru.yandex.buggyweatherapp.utils.ImageLoader
 import java.util.Timer
 import java.util.TimerTask
 
+/**
+ * Захардкоженные значения заменены на константы
+ * Вызов Timer.scheduleAtFixedRate() заменен на Timer.schedule(), так как Timer.scheduleAtFixedRate() может приводить к неожиданному поведению при кэшировании процесса
+ * Добавлен метод для прекращения обновления данных
+ * Добавдена Factory для создания viewModel
+ * Изменение значений LiveData в методе getWeatherForLocation() с помощью потокобезопасного метода postValue(), так как getWeatherForLocation() может быть вызван из фонового потока
+ * Типы в LiveData заменены на nullable
+ */
+
 private const val REFRESH_DELAY = 60000L
 private const val REFRESH_PERIOD = 60000L
 

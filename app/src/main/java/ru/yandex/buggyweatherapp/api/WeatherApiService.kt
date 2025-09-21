@@ -6,6 +6,11 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 import ru.yandex.buggyweatherapp.BuildConfig
 
+/**
+ * Использование https вместо http
+ * Получение API-key из local.properties
+ */
+
 interface WeatherApiService {
     
     

@@ -10,6 +10,10 @@ import android.os.Looper
 import android.util.Log
 import java.util.concurrent.CopyOnWriteArrayList
 
+/**
+ * Захардкоженные значение заменены на константы
+ */
+
 private const val MIN_TIME = 5000L
 private const val MIN_DISTANCE = 10f
 

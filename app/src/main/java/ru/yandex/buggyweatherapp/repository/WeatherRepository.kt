@@ -11,6 +11,10 @@ import ru.yandex.buggyweatherapp.model.Location
 import ru.yandex.buggyweatherapp.model.WeatherData
 import java.util.Date
 
+/**
+ * Вызов асинхронного метода enqueue() вместо execute(), чтобы перенести запрос в сеть в фоновый поток
+ */
+
 class WeatherRepository {
     
     

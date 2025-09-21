@@ -43,6 +43,12 @@ import ru.yandex.buggyweatherapp.model.WeatherData
 import ru.yandex.buggyweatherapp.utils.WeatherIconMapper
 import ru.yandex.buggyweatherapp.viewmodel.WeatherViewModel
 
+/**
+ * Остановка обновления данных в onDispose
+ * Захардкоженные строки заменены на строковые ресурсы
+ * Создание viewModel с помощью viewModel()
+ */
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WeatherScreen(viewModel: WeatherViewModel = viewModel(factory = WeatherViewModel.Factory), modifier: Modifier = Modifier) {

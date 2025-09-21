@@ -28,6 +28,10 @@ import ru.yandex.buggyweatherapp.api.RetrofitInstance
 import ru.yandex.buggyweatherapp.repository.LocationRepository
 import ru.yandex.buggyweatherapp.repository.WeatherRepository
 
+/**
+ * Захардкоженные строки заменены на строковые ресурсы
+ */
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LocationSearch(
