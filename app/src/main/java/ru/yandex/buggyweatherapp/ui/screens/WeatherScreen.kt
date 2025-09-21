@@ -46,15 +46,11 @@ import ru.yandex.buggyweatherapp.viewmodel.WeatherViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WeatherScreen(viewModel: WeatherViewModel = viewModel(factory = WeatherViewModel.Factory), modifier: Modifier = Modifier) {
-    
-    val context = LocalContext.current
-    
-    
     DisposableEffect(Unit) {
         viewModel.initialize()
         
         onDispose {
-            
+            viewModel.stopAutoRefresh()
         }
     }
     

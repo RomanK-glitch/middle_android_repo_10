@@ -43,6 +43,10 @@ class WeatherViewModel(
 
         startAutoRefresh()
     }
+
+    fun stopAutoRefresh() {
+        refreshTimer?.cancel()
+    }
     
     
     fun fetchCurrentLocationWeather() {
