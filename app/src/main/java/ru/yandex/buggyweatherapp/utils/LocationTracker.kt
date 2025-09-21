@@ -10,6 +10,13 @@ import android.os.Looper
 import android.util.Log
 import java.util.concurrent.CopyOnWriteArrayList
 
+/**
+ * Захардкоженные значение заменены на константы
+ */
+
+private const val MIN_TIME = 5000L
+private const val MIN_DISTANCE = 10f
+
 class LocationTracker private constructor(
     
     private val context: Context
@@ -59,8 +66,8 @@ class LocationTracker private constructor(
             
             locationManager.requestLocationUpdates(
                 LocationManager.GPS_PROVIDER,
-                5000, // 5 секунд
-                10f, // 10 метров
+                MIN_TIME, // 5 секунд
+                MIN_DISTANCE, // 10 метров
                 locationListener
             )
             

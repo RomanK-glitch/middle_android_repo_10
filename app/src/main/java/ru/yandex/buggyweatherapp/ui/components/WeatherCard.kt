@@ -26,11 +26,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import ru.yandex.buggyweatherapp.R
 import ru.yandex.buggyweatherapp.model.WeatherData
 import ru.yandex.buggyweatherapp.utils.ImageLoader
 import ru.yandex.buggyweatherapp.utils.WeatherIconMapper
+
+/**
+ * Захардкоженные строки заменены на строковые ресурсы
+ */
 
 @Composable
 fun DetailedWeatherCard(weather: WeatherData) {
@@ -63,7 +69,7 @@ fun DetailedWeatherCard(weather: WeatherData) {
                 IconButton(onClick = { /* No-op, should use ViewModel */ }) {
                     Icon(
                         imageVector = if (weather.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = "Favorite"
+                        contentDescription = stringResource(R.string.favorite)
                     )
                 }
             }
@@ -99,25 +105,25 @@ fun DetailedWeatherCard(weather: WeatherData) {
             
             LazyColumn {
                 item {
-                    WeatherDataRow("Feels like", weather.feelsLike.toString() + "°C")
+                    WeatherDataRow(stringResource(R.string.feels_like), weather.feelsLike.toString() + "°C")
                 }
                 item {
-                    WeatherDataRow("Min/Max", "${weather.minTemp}°C / ${weather.maxTemp}°C")
+                    WeatherDataRow(stringResource(R.string.min_max), "${weather.minTemp}°C / ${weather.maxTemp}°C")
                 }
                 item {
-                    WeatherDataRow("Humidity", weather.humidity.toString() + "%")
+                    WeatherDataRow(stringResource(R.string.humidity), weather.humidity.toString() + "%")
                 }
                 item {
-                    WeatherDataRow("Pressure", weather.pressure.toString() + " hPa")
+                    WeatherDataRow(stringResource(R.string.pressure), weather.pressure.toString() + " hPa")
                 }
                 item {
-                    WeatherDataRow("Wind", weather.windSpeed.toString() + " m/s")
+                    WeatherDataRow(stringResource(R.string.wind), weather.windSpeed.toString() + " m/s")
                 }
                 item {
-                    WeatherDataRow("Sunrise", WeatherIconMapper.formatTimestamp(weather.sunriseTime))
+                    WeatherDataRow(stringResource(R.string.sunrise), WeatherIconMapper.formatTimestamp(weather.sunriseTime))
                 }
                 item {
-                    WeatherDataRow("Sunset", WeatherIconMapper.formatTimestamp(weather.sunsetTime))
+                    WeatherDataRow(stringResource(R.string.sunset), WeatherIconMapper.formatTimestamp(weather.sunsetTime))
                 }
             }
         }

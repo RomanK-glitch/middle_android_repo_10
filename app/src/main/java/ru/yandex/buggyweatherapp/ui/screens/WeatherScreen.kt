@@ -34,25 +34,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import ru.yandex.buggyweatherapp.R
 import ru.yandex.buggyweatherapp.model.WeatherData
 import ru.yandex.buggyweatherapp.utils.WeatherIconMapper
 import ru.yandex.buggyweatherapp.viewmodel.WeatherViewModel
 
+/**
+ * Остановка обновления данных в onDispose
+ * Захардкоженные строки заменены на строковые ресурсы
+ * Создание viewModel с помощью viewModel()
+ */
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
-    
-    val context = LocalContext.current
-    
-    
+fun WeatherScreen(viewModel: WeatherViewModel = viewModel(factory = WeatherViewModel.Factory), modifier: Modifier = Modifier) {
     DisposableEffect(Unit) {
-        
-        viewModel.initialize(context)
+        viewModel.initialize()
         
         onDispose {
-            
+            viewModel.stopAutoRefresh()
         }
     }
     
@@ -73,14 +77,14 @@ fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
         OutlinedTextField(
             value = searchText,
             onValueChange = { searchText = it },
-            label = { Text("Search city") },
+            label = { Text(stringResource(R.string.search_city)) },
             modifier = Modifier.fillMaxWidth(),
             trailingIcon = {
                 IconButton(onClick = { 
                     
                     viewModel.searchWeatherByCity(searchText) 
                 }) {
-                    Icon(Icons.Default.Search, contentDescription = "Search")
+                    Icon(Icons.Default.Search, contentDescription = stringResource(R.string.search))
                 }
             },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -93,7 +97,7 @@ fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
         
         
         if (isLoading && weatherData == null) {
-            Text("Loading weather data...")
+            Text(stringResource(R.string.loading))
         }
         
         
@@ -108,7 +112,7 @@ fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
         weatherData?.let { weather ->
             WeatherCard(
                 weather = weather,
-                cityName = cityName,
+                cityName = cityName ?: "",
                 onFavoriteClick = { viewModel.toggleFavorite() },
                 onRefreshClick = { viewModel.fetchCurrentLocationWeather() }
             )
@@ -147,14 +151,14 @@ fun WeatherCard(
                     IconButton(onClick = onFavoriteClick) {
                         Icon(
                             imageVector = if (weather.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            contentDescription = "Favorite"
+                            contentDescription = stringResource(R.string.favorite)
                         )
                     }
                     
                     IconButton(onClick = onRefreshClick) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Refresh"
+                            contentDescription = stringResource(R.string.refresh)
                         )
                     }
                 }
@@ -164,27 +168,27 @@ fun WeatherCard(
             
             
             Text(
-                text = "Temperature: " + weather.temperature.toString() + "°C",
+                text = stringResource(R.string.temperature, weather.temperature.toString()),
                 style = MaterialTheme.typography.bodyLarge
             )
             
             Text(
-                text = "Feels like: " + weather.feelsLike.toString() + "°C",
+                text = stringResource(R.string.feels_like, weather.feelsLike.toString()),
                 style = MaterialTheme.typography.bodyMedium
             )
             
             Text(
-                text = "Description: " + weather.description.replaceFirstChar { it.uppercase() },
+                text = stringResource(R.string.description, weather.description.replaceFirstChar { it.uppercase() }),
                 style = MaterialTheme.typography.bodyMedium
             )
             
             Text(
-                text = "Humidity: " + weather.humidity.toString() + "%",
+                text = stringResource(R.string.humidity, weather.humidity.toString()),
                 style = MaterialTheme.typography.bodyMedium
             )
             
             Text(
-                text = "Wind: " + weather.windSpeed.toString() + " m/s",
+                text = stringResource(R.string.wind, weather.windSpeed.toString()),
                 style = MaterialTheme.typography.bodyMedium
             )
             
@@ -196,12 +200,12 @@ fun WeatherCard(
             ) {
                 
                 Text(
-                    text = "Sunrise: " + WeatherIconMapper.formatTimestamp(weather.sunriseTime),
+                    text = stringResource(R.string.sunrise, WeatherIconMapper.formatTimestamp(weather.sunriseTime)),
                     style = MaterialTheme.typography.bodySmall
                 )
                 
                 Text(
-                    text = "Sunset: " + WeatherIconMapper.formatTimestamp(weather.sunsetTime),
+                    text = stringResource(R.string.sunset, WeatherIconMapper.formatTimestamp(weather.sunsetTime)),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -212,7 +216,7 @@ fun WeatherCard(
                 onClick = onRefreshClick,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
-                Text("Refresh Weather")
+                Text(stringResource(R.string.refresh_weather))
             }
         }
     }
