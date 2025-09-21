@@ -21,27 +21,23 @@ class WeatherRepository {
     
     
     fun getWeatherData(location: Location, callback: (WeatherData?, Exception?) -> Unit) {
-        
         val call = weatherApi.getCurrentWeather(location.latitude, location.longitude)
-        
-        
-        try {
-            
-            val response = call.execute()
-            
-            if (response.isSuccessful) {
-                val weatherData = parseWeatherData(response.body()!!, location)
-                cachedWeatherData = weatherData
-                callback(weatherData, null)
-            } else {
-                
-                callback(null, Exception("API Error: ${response.code()}"))
+        call.enqueue(object : Callback<JsonObject> {
+            override fun onResponse(call: Call<JsonObject>, response: Response<JsonObject>) {
+                if (response.isSuccessful) {
+                    val weatherData = parseWeatherData(response.body()!!, location)
+                    cachedWeatherData = weatherData
+                    callback(weatherData, null)
+                } else {
+                    callback(null, Exception("API Error: ${response.code()}"))
+                }
             }
-        } catch (e: Exception) {
-            
-            Log.e("WeatherRepository", "Error fetching weather", e)
-            callback(null, e)
-        }
+
+            override fun onFailure(call: Call<JsonObject>, t: Throwable) {
+                Log.e("WeatherRepository", "Error fetching weather", t)
+                callback(null, Exception("Network error: ${t.localizedMessage}"))
+            }
+        })
     }
     
     fun getWeatherByCity(cityName: String, callback: (WeatherData?, Exception?) -> Unit) {
