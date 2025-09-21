@@ -127,7 +127,7 @@ class WeatherViewModel(
     
     private fun startAutoRefresh() {
         refreshTimer = Timer()
-        refreshTimer?.scheduleAtFixedRate(object : TimerTask() {
+        refreshTimer?.schedule(object : TimerTask() {
             override fun run() {
                 currentLocation.value?.let { location ->
                     getWeatherForLocation(location)
