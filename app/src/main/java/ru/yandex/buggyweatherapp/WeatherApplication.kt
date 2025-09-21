@@ -7,19 +7,9 @@ import ru.yandex.buggyweatherapp.utils.LocationTracker
 
 class WeatherApplication : Application() {
     
-    
-    companion object {
-        lateinit var appContext: Context
-            private set
-    }
-    
     override fun onCreate() {
         super.onCreate()
-        
-        
-        appContext = this
-        
-        
+
         ImageLoader.initialize(this)
         LocationTracker.getInstance(this)
     }
