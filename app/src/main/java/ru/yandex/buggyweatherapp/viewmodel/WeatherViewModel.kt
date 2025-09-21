@@ -74,8 +74,8 @@ class WeatherViewModel : ViewModel() {
     }
     
     fun getWeatherForLocation(location: Location) {
-        isLoading.value = true
-        error.value = null
+        isLoading.postValue(true)
+        error.postValue(null)
         
         weatherRepository.getWeatherData(location) { data, exception ->
             
