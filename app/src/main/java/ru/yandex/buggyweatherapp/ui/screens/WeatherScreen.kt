@@ -36,20 +36,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import ru.yandex.buggyweatherapp.model.WeatherData
 import ru.yandex.buggyweatherapp.utils.WeatherIconMapper
 import ru.yandex.buggyweatherapp.viewmodel.WeatherViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WeatherScreen(viewModel: WeatherViewModel, modifier: Modifier = Modifier) {
+fun WeatherScreen(viewModel: WeatherViewModel = viewModel(factory = WeatherViewModel.Factory), modifier: Modifier = Modifier) {
     
     val context = LocalContext.current
     
     
     DisposableEffect(Unit) {
-        
-        viewModel.initialize(context)
+        viewModel.initialize()
         
         onDispose {
             

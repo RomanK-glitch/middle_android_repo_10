@@ -6,6 +6,9 @@ import android.os.Looper
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewmodel.CreationExtras
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,24 +22,15 @@ import ru.yandex.buggyweatherapp.utils.ImageLoader
 import java.util.Timer
 import java.util.TimerTask
 
-class WeatherViewModel : ViewModel() {
-    
-    
-    private lateinit var activityContext: Context
-    
-    
-    private val weatherRepository = WeatherRepository()
-    private val locationRepository by lazy { 
-        LocationRepository(activityContext)
-    }
-    
-    
+class WeatherViewModel(
+    private val weatherRepository: WeatherRepository,
+    private val locationRepository: LocationRepository
+) : ViewModel() {
     val weatherData = MutableLiveData<WeatherData?>()
     val currentLocation = MutableLiveData<Location?>()
     val isLoading = MutableLiveData<Boolean>()
     val error = MutableLiveData<String?>()
     val cityName = MutableLiveData<String?>()
-    
     
     private val coroutineScope = CoroutineScope(Dispatchers.Main + Job())
     
@@ -44,11 +38,9 @@ class WeatherViewModel : ViewModel() {
     private var refreshTimer: Timer? = null
     
     
-    fun initialize(context: Context) {
-        this.activityContext = context
+    fun initialize() {
         fetchCurrentLocationWeather()
-        
-        
+
         startAutoRefresh()
     }
     
@@ -153,5 +145,18 @@ class WeatherViewModel : ViewModel() {
     override fun onCleared() {
         super.onCleared()
         
+    }
+
+    companion object {
+        val Factory: ViewModelProvider.Factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
+                val application = checkNotNull(extras[APPLICATION_KEY])
+                val weatherRepository = WeatherRepository()
+                val locationRepository = LocationRepository(application.applicationContext)
+
+                return WeatherViewModel(weatherRepository, locationRepository) as T
+            }
+        }
     }
 }
